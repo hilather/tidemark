@@ -93,6 +93,14 @@ release and layout are identical; the two artifacts differ only in the Rocky
 release they were built on (binary bytes and checksums may differ). Both use the
 same RPM filename, so keep the downloads in separate directories.
 
+On a push of a `v*` tag, the `release` job publishes the Rocky 8.8 and 8.10
+packages the `rpm` job installed. The assets are
+`tidemark-<tag>-rocky8.8.x86_64.rpm` and
+`tidemark-<tag>-rocky8.10.x86_64.rpm`, where `<tag>` is the git tag without
+its leading `v`, plus `SHA256SUMS`. If the GitHub Release already exists,
+those three assets are replaced. Otherwise the job creates the release, and
+marks it prerelease when the tag contains `-`.
+
 ## Build identity
 
 The package name and Version-Release remain unchanged. Use `tidemark --version`
